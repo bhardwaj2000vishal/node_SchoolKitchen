@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
-
-const mongooseURL = 'mongodb://localhost:27017/schoolKitchen';
-
+require('dotenv').config();
+// const mongooseURL = process.env.MONGODB_URL_local;
+const mongooseURL = process.env.MONGODB_URL;
 mongoose.connect(mongooseURL);
 
 const db = mongoose.connection;
@@ -10,7 +10,7 @@ db.on('connected',()=>{
     console.log('Database is Connected');
 });
 db.on('error',()=>{
-    console.error('MongoDb Connection Error',err);
+    console.log('MongoDb Connection Error',Error);
 });
 db.on('disconnected',()=>{
     console.log('Mongodb got disconnected');

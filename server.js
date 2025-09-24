@@ -3,6 +3,10 @@ const app = express();
 
 const db = require('./db');
 
+require('dotenv').config();
+
+const PORT = process.env.PORT || 3000;
+ 
  
 
 const bodyParse = require('body-parser');
@@ -21,6 +25,6 @@ app.use('/person',personRouter);
 app.use('/menu',menuRoute);
  
 
-app.listen('3000',()=>{
+app.listen(PORT,()=>{
     console.log('Listening on port 3000');
 })
